@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GT-2027 — Photo Card Spring Couplet · Spring Works</title>
+<link rel="icon" href="assets/red-thumb.webp" type="image/webp">
+<script>
+const params=new URLSearchParams(location.search),root=document.documentElement;
+root.lang=params.get('lang')==='zh'?'zh-Hant':'en';
+root.classList.toggle('dark',params.get('theme')==='dark');
+root.classList.toggle('transparent',params.has('transparent')?params.get('transparent')==='1':self!==top);
+</script>
+<link rel="stylesheet" href="./showcase.css">
+
+<script src="./renderer.js" defer></script>
+<script src="./showcase.js" defer></script>
+</head>
+<body>
+<header>
+ <div class="identity"><img src="assets/sw.svg" alt="Spring Works" width="116" height="24"><h1>GT-2027 <span id="series">Photo Card Spring Couplet</span></h1></div>
+ <div id="tools">
+  <div id="modes" role="group" aria-label="Interaction mode">
+   <button id="rotate" type="button" aria-pressed="true"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M12 14c4-.4 7-2.1 7-4.1S15 6 10 6s-9 1.7-9 4 3 3.6 7 4m-2.4-3 3 3-3 2.5M10 1v3m0 12v3"/></svg><span>Rotate</span></button>
+   <button id="explode" type="button" aria-pressed="false"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M1 6l9-4 9 4-9 4zM1 10l9 4 9-4M1 14l9 4 9-4"/></svg><span>Explode</span></button>
+  </div>
+  <button type="button" id="front" aria-label="Reset view"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 3v5h5M3.5 8a7 7 0 1 1 0 5"/></svg></button>
+ </div>
+ <a id="launch" href="https://gt-2027.vercel.app/" target="_blank" rel="noopener"><span>Open simulator</span><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 16 16 4M4 4h12v12"/></svg></a>
+</header>
+<main>
+ <div id="surface" role="slider" tabindex="0" aria-label="Rotate card" aria-valuemin="-180" aria-valuemax="180" aria-orientation="horizontal" aria-valuenow="0" aria-describedby="hint">
+  <canvas aria-hidden="true"></canvas>
+  <div id="gripZone" aria-hidden="true"></div>
+ </div>
+ <div class="meter" aria-hidden="true"><div id="ticks"></div><div id="needle"><span>0°</span></div></div>
+ <div id="feedback" role="status" hidden></div>
+ <button id="retry" hidden>Try again</button>
+</main>
+<footer>
+ <div class="caption" aria-live="polite" aria-atomic="true"><span id="number">01 / 03</span><strong id="name">Vermilion Gold</strong></div>
+ <div class="choices" role="group" aria-label="Select design"><button type="button" data-card="0"><img alt="" src="assets/red-thumb.webp"></button><button type="button" data-card="1"><img alt="" src="assets/silver-thumb.webp"></button><button type="button" data-card="2"><img alt="" src="assets/black-thumb.webp"></button></div>
+ <div class="motion">
+  <span id="hint">Drag to rotate</span>
+  <button type="button" id="play" aria-label="Pause motion"><svg viewBox="0 0 20 20" aria-hidden="true"><path class="pause" d="M7 5v10m6-10v10"/><path class="play" d="m7 5 8 5-8 5Z"/></svg></button>
+ </div>
+</footer>
+<noscript>Enable JavaScript to view the cards.</noscript>
+</body>
+</html>
